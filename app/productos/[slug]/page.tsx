@@ -1,3 +1,5 @@
+import { HolidayPage } from "@/components/navidad-2026/holiday-page";
+import { holidayProduct } from "@/lib/navidad-2026/markup.mjs";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -82,6 +84,8 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const holiday = holidayProduct(slug);
+  if (holiday) return <HolidayPage html={holiday} />;
   const product = getProductBySlug(slug);
   if (!product || !hasFeatures(product)) notFound();
 

@@ -1,28 +1,19 @@
-import { HeroSection } from "@/components/hero-section";
-import { NewArrivalsSection } from "@/components/new-arrivals-section";
-import { ProductShowcase } from "@/components/product-showcase";
-import { AboutSection } from "@/components/about-section";
-import { DistributorInfo } from "@/components/distributor-info";
-import { OrderSection } from "@/components/order-section";
-import { ContactSection } from "@/components/contact-section";
-import { SocialSection } from "@/components/social-section";
-import { Footer } from "@/components/footer";
-import FloatingNav from "@/components/floating-nav";
-import { isMundialTheme } from "@/lib/theme";
+import type { Metadata } from "next";
+import { HolidayPage } from "@/components/navidad-2026/holiday-page";
+import { holidayHome } from "@/lib/navidad-2026/markup.mjs";
+
+export const metadata: Metadata = {
+  title: { absolute: "Navidad con Mixor · Tecnología para compartir" },
+  description: "Esta Navidad, descubrí los parlantes, auriculares y accesorios tecnológicos de Mixor para tu negocio.",
+  alternates: { canonical: "https://mixor.com.ar/" },
+  openGraph: {
+    title: "Navidad con Mixor · Tecnología para compartir",
+    description: "Descubrí la colección de tecnología mayorista para estas fiestas.",
+    url: "https://mixor.com.ar/",
+    images: ["/navidad-2026/mixor-navidad-papa-noel-v1.webp"],
+  },
+};
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-background">
-      <FloatingNav />
-      <HeroSection isMundial={isMundialTheme} />
-      <NewArrivalsSection />
-      <ProductShowcase />
-      <AboutSection />
-      <DistributorInfo isMundial={isMundialTheme} />
-      <OrderSection isMundial={isMundialTheme} />
-      <ContactSection />
-      <SocialSection />
-      <Footer />
-    </main>
-  );
+  return <HolidayPage html={holidayHome()} />;
 }
