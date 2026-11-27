@@ -25,6 +25,9 @@ export const altMap: Record<string, string> = {
   "Cable Vinculo":    "Cable USB Tipo-C Mixor Vínculo 7.1A 1m - Mayorista Argentina",
   "Cable Impulso":    "Cable USB a Tipo-C Mixor Impulso 7.1A Carga Rápida - Importador directo",
   "Cable Vital":      "Cable USB Reforzado Mixor Vital 5.4A Cobre Puro - Mayorista Argentina",
+  "Cable Inspira":    "Packaging del cable Mixor Inspira USB a V8, disponible también en Tipo C - Mayorista Argentina",
+  "Cable Despegue":   "Packaging del cable Mixor Despegue Tipo C a Tipo C de 1 metro - Mayorista Argentina",
+  "Cable Positivo":   "Packaging del cable Mixor Positivo USB a Tipo C, disponible también en V8 - Mayorista Argentina",
   "Cable Eternidad":  "Cable Mixor Eternidad USB-A a Tipo C 7.1A Carga Rápida Nylon Trenzado - Mayorista Argentina",
   "Cable Origen":     "Cable Mixor Origen USB-A a Micro USB V8 5.4A Nylon Trenzado Mayorista Argentina",
   "Cable Pleno":      "Cable Pleno Mixor 240W USB-C con holder para celular mayorista",
@@ -162,6 +165,12 @@ export function getCompatibility(category: string, name: string): string[] {
   if (name === "Parlante Eco") return ["Bluetooth", "Puerto USB", "Tarjeta SD/TF"];
   if (name === "Parlante Óptimo") return ["Bluetooth", "Radio FM", "USB y tarjeta TF", "Entrada auxiliar (AUX)", "Micrófono"];
   if (category === "cables") {
+    if (name === "Cable Inspira" || name === "Cable Positivo") {
+      return ["Fuente con puerto USB-A", "Dispositivos con Micro USB (V8), según variante", "Dispositivos con USB-C (Tipo C), según variante"];
+    }
+    if (name === "Cable Despegue") {
+      return ["Fuente con puerto USB-C", "Celulares y tablets con USB-C", "Conexión Tipo C a Tipo C"];
+    }
     if (name.includes("Tipo-C") || name.includes("USB-C") || name === "Cable Pleno" || name === "Cable Núcleo") {
       return ["Android (todos los modelos)", "iPad y tablets USB-C", "Notebooks USB-C", "Cámaras digitales"];
     }
@@ -628,6 +637,59 @@ export const products = [
       { icon: Volume2, title: "Diseño Ergonómico", description: "Estructura ligera y cómoda, ideal para usar durante horas sin fatiga." },
       { icon: Phone, title: "Control Manos Libres", description: "Función integrada para contestar llamadas con un solo toque, sin sacar el celular." },
       { icon: Wifi, title: "Conexión Estable BT", description: "Tecnología inalámbrica Bluetooth de largo alcance para conexión estable." },
+    ],
+  },
+  {
+    id: 48,
+    name: "Cable Inspira",
+    category: "cables",
+    price: "Consultar",
+    code: "MODM-00OC",
+    kit: "Kit x 200 unidades",
+    image: "/images/mixor-inspira-packaging-blanco-20261127.webp",
+    modalImage: "/images/mixor-inspira-packaging-blanco-20261127.webp",
+    description: "Cable USB de 3 A y 1 metro, disponible en USB-A a V8 (Micro USB) y USB-A a Tipo C. Fabricado en aluminio bañado en cobre, con 110 hilos.",
+    variants: ["V8 (Micro USB)", "Tipo C (USB-C)"],
+    features: [
+      { icon: Zap, title: "Carga de 3 A", description: "Amperaje del cable: 3 A." },
+      { icon: Usb, title: "V8 y Tipo C", description: "Disponible en dos versiones: USB-A a V8 (Micro USB) y USB-A a Tipo C (USB-C)." },
+      { icon: Settings, title: "Aluminio Bañado en Cobre", description: "Construcción de 110 hilos, con grosor HDC de 0,10." },
+      { icon: Sparkles, title: "1 Metro de Longitud", description: "Longitud del cable: 1 metro. Grosor del cable: 3,8 OD." },
+    ],
+  },
+  {
+    id: 49,
+    name: "Cable Despegue",
+    category: "cables",
+    price: "Consultar",
+    code: "MODM-00VA",
+    kit: "Kit x 200 unidades",
+    image: "/images/mixor-despegue-packaging-blanco-20261127.webp",
+    modalImage: "/images/mixor-despegue-packaging-blanco-20261127.webp",
+    description: "Cable de carga rápida Tipo C a Tipo C de 3 A y 1 metro. Fabricado en aluminio bañado en cobre, con 110 hilos. Presentación mayorista en kit de 200 unidades.",
+    features: [
+      { icon: Zap, title: "Carga Rápida de 3 A", description: "Amperaje del cable: 3 A." },
+      { icon: Usb, title: "Tipo C a Tipo C", description: "Conectores USB-C en ambos extremos para conectar una fuente Tipo C con un dispositivo Tipo C." },
+      { icon: Settings, title: "Aluminio Bañado en Cobre", description: "Construcción de 110 hilos, con grosor HDC de 0,10." },
+      { icon: Sparkles, title: "1 Metro de Longitud", description: "Longitud del cable: 1 metro. Grosor del cable: 3,8 OD." },
+    ],
+  },
+  {
+    id: 50,
+    name: "Cable Positivo",
+    category: "cables",
+    price: "Consultar",
+    code: "MODM-00OD",
+    kit: "Kit x 200 unidades",
+    image: "/images/mixor-positivo-packaging-blanco-20261127.webp",
+    modalImage: "/images/mixor-positivo-packaging-blanco-20261127.webp",
+    description: "Cable USB de 3 A y 1 metro, disponible en USB-A a V8 (Micro USB) y USB-A a Tipo C. Fabricado en aluminio bañado en cobre, con 110 hilos.",
+    variants: ["V8 (Micro USB)", "Tipo C (USB-C)"],
+    features: [
+      { icon: Zap, title: "Carga de 3 A", description: "Amperaje del cable: 3 A." },
+      { icon: Usb, title: "V8 y Tipo C", description: "Disponible en dos versiones: USB-A a V8 (Micro USB) y USB-A a Tipo C (USB-C)." },
+      { icon: Settings, title: "Aluminio Bañado en Cobre", description: "Construcción de 110 hilos, con grosor HDC de 0,10." },
+      { icon: Sparkles, title: "1 Metro de Longitud", description: "Longitud del cable: 1 metro. Grosor del cable: 3,8 OD." },
     ],
   },
   {
