@@ -26,6 +26,7 @@ export const altMap: Record<string, string> = {
   "Cable Impulso":    "Cable USB a Tipo-C Mixor Impulso 7.1A Carga Rápida - Importador directo",
   "Cable Vital":      "Cable USB Reforzado Mixor Vital 5.4A Cobre Puro - Mayorista Argentina",
   "Cable Inspira":    "Packaging del cable Mixor Inspira USB a V8, disponible también en Tipo C - Mayorista Argentina",
+  "Cable Intenso":    "Cable negro Mixor Intenso USB-A a Micro USB (V8) junto a su envase de carga rápida de 7,1 A",
   "Cable Despegue":   "Packaging del cable Mixor Despegue Tipo C a Tipo C de 1 metro - Mayorista Argentina",
   "Cable Positivo":   "Packaging del cable Mixor Positivo USB a Tipo C, disponible también en V8 - Mayorista Argentina",
   "Cable Eternidad":  "Cable Mixor Eternidad USB-A a Tipo C 7.1A Carga Rápida Nylon Trenzado - Mayorista Argentina",
@@ -56,6 +57,9 @@ export function getProductAlt(name: string): string {
 
 // Helper: Generar datos de casos de uso por categoría
 export function getUseCases(category: string, name?: string): string[] {
+  if (name === "Cable Intenso") {
+    return ["Cargar dispositivos con entrada Micro USB (V8)", "Conectar el cable a un cargador de pared o portátil con salida USB-A"];
+  }
   if (name === "Parlante Eco") {
     return ["Reproducción inalámbrica por Bluetooth", "Radio FM", "Reproducción por USB", "Reproducción desde tarjeta SD/TF"];
   }
@@ -165,6 +169,9 @@ export function getCompatibility(category: string, name: string): string[] {
   if (name === "Parlante Eco") return ["Bluetooth", "Puerto USB", "Tarjeta SD/TF"];
   if (name === "Parlante Óptimo") return ["Bluetooth", "Radio FM", "USB y tarjeta TF", "Entrada auxiliar (AUX)", "Micrófono"];
   if (category === "cables") {
+    if (name === "Cable Intenso") {
+      return ["Fuentes con salida USB-A", "Dispositivos con entrada Micro USB (V8)"];
+    }
     if (name === "Cable Inspira" || name === "Cable Positivo") {
       return ["Fuente con puerto USB-A", "Dispositivos con Micro USB (V8), según variante", "Dispositivos con USB-C (Tipo C), según variante"];
     }
@@ -637,6 +644,24 @@ export const products = [
       { icon: Volume2, title: "Diseño Ergonómico", description: "Estructura ligera y cómoda, ideal para usar durante horas sin fatiga." },
       { icon: Phone, title: "Control Manos Libres", description: "Función integrada para contestar llamadas con un solo toque, sin sacar el celular." },
       { icon: Wifi, title: "Conexión Estable BT", description: "Tecnología inalámbrica Bluetooth de largo alcance para conexión estable." },
+    ],
+  },
+  {
+    id: 51,
+    name: "Cable Intenso",
+    category: "cables",
+    price: "Consultar",
+    code: "MODM-00QP",
+    kit: "Kit x 200 unidades",
+    image: "/images/cable-mixor-intenso-usb-a-v8.webp",
+    modalImage: "/images/cable-mixor-intenso-usb-a-v8.webp",
+    description: "Cable de carga rápida de 7,1 A y 1 metro de largo. Conecta una fuente USB-A con un dispositivo Micro USB (V8).",
+    features: [
+      { icon: Usb, title: "USB-A a Micro USB (V8)", description: "El conector USB-A se enchufa al cargador y el Micro USB al dispositivo." },
+      { icon: Zap, title: "Carga rápida de 7,1 A", description: "El envase indica una corriente de 7,1 A. La corriente de carga efectiva depende del cargador y del dispositivo." },
+      { icon: Settings, title: "1 metro de largo", description: "Cable de 1 metro con grosor exterior de 3,8 OD." },
+      { icon: Sparkles, title: "Conductor de 100 hilos", description: "Aluminio bañado en cobre, con grosor HDC de 0,10." },
+      { icon: Settings, title: "Presentación mayorista", description: "Kit de 200 unidades. Código de artículo CABUSB0300QP03E." },
     ],
   },
   {
