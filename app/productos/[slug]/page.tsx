@@ -66,13 +66,15 @@ export async function generateMetadata({
   const categoryName =
     categories.find((c) => c.id === product.category)?.name ?? product.category;
   const custom = productSeo[slug];
+  const upcoming = product.price === "Próximamente";
   return {
-    title: custom?.title ?? `${product.name} — Especificaciones técnicas`,
-    description: custom?.description ?? `Especificaciones técnicas completas del ${product.name} (${categoryName}) de Mixor. ${product.description}`,
+    title: upcoming ? `${product.name} · Muy pronto` : custom?.title ?? `${product.name} — Especificaciones técnicas`,
+    description: upcoming ? product.description : custom?.description ?? `Especificaciones técnicas completas del ${product.name} (${categoryName}) de Mixor. ${product.description}`,
     alternates: { canonical: `https://mixor.com.ar/productos/${slug}` },
     openGraph: {
-      title: `${product.name} — Mixor`,
+      title: upcoming ? `${product.name} · Muy pronto en Mixor` : `${product.name} — Mixor`,
       description: product.description,
+      ...(upcoming && { images: [product.image] }),
       url: `https://mixor.com.ar/productos/${slug}`,
     },
   };

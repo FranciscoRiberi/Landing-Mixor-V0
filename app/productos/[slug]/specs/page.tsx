@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import {
   products,
@@ -60,6 +60,7 @@ export default async function ProductSpecsPage({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product || !hasFeatures(product)) notFound();
+  if (product.price === "Próximamente") redirect(`/productos/${slug}`);
 
   const accent = getAccent(product.category);
   const categoryName =
