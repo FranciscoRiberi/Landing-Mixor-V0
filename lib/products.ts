@@ -1,6 +1,7 @@
 import { Volume2, Sparkles, Wifi, Battery, Radio, Zap, Usb, Lightbulb, Mic, Settings, Watch, Activity, Heart, Phone, Shield, Car, Gauge, Laptop } from "lucide-react";
 
 export const altMap: Record<string, string> = {
+  "Parlante Rebelde": "Parlante Mixor Rebelde negro con aro de luz multicolor y correa roja junto a su caja",
   "Parlante Óptimo":   "Parlante Portátil Mixor Óptimo 8'' 10W LED Bluetooth con Micrófono para Karaoke - Mayorista Argentina",
   "Parlante Eco":      "Parlante Inalámbrico Mixor Eco Luces LED Bluetooth Radio FM USB y SD/TF - Mayorista Argentina",
   "Parlante Clave": "Parlante inalámbrico MIXOR CLAVE negro con luces LED, Bluetooth, FM, USB y SD/TF - Kit mayorista de 8 unidades",
@@ -559,6 +560,15 @@ export const products = [
       { icon: Lightbulb, title: "Luces LED", description: "Iluminación LED integrada con efecto de fiesta para crear ambiente." },
       { icon: Radio, title: "Radio FM + Batería", description: "Sintonizador de radio y batería recargable con carga rápida de 2h." },
     ],
+  },
+  {
+    id: 54,
+    name: "Parlante Rebelde",
+    category: "parlantes",
+    price: "Próximamente",
+    image: "/images/parlante-mixor-rebelde.webp",
+    description: "Parlante portátil de 10 W resistente a salpicaduras, con aro de luz multicolor y correa de transporte.",
+    features: [],
   },
   {
     id: 10,
