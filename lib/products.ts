@@ -23,6 +23,7 @@ export const altMap: Record<string, string> = {
   "Auriculares Sensación":"Auriculares Inalámbricos Mixor Sensación 6hs - Distribuidor mayorista",
   "Manos Libres Reencuentro":"Auriculares Manos Libres Mixor Reencuentro Tipo C con Micrófono - Mayorista Argentina",
   "Auriculares Tuyo": "Auriculares blancos Mixor Tuyo con cable y conector USB-C junto a su caja",
+  "Auriculares Esencia": "Estuche negro de los auriculares Mixor Esencia junto a su caja con la inscripción ANC + ENC",
   "Cable Vinculo":    "Cable USB Tipo-C Mixor Vínculo 7.1A 1m - Mayorista Argentina",
   "Cable Impulso":    "Cable USB a Tipo-C Mixor Impulso 7.1A Carga Rápida - Importador directo",
   "Cable Vital":      "Cable USB Reforzado Mixor Vital 5.4A Cobre Puro - Mayorista Argentina",
@@ -595,6 +596,15 @@ export const products = [
       { icon: Activity, title: "Múltiples Modos Deportivos", description: "Seguimiento del sueño, modos deportivos, giro de muñeca, control remoto de cámara y buscador para encontrar el reloj o el teléfono en segundos." },
       { icon: Sparkles, title: "Notificaciones Inteligentes", description: "Recordatorios de llamadas, SMS, redes sociales, alarma, sedentarismo y eventos importantes. Suma modo No molestar, modo avión y contactos frecuentes." },
     ],
+  },
+  {
+    id: 53,
+    name: "Auriculares Esencia",
+    category: "auriculares",
+    price: "Próximamente",
+    image: "/images/auriculares-mixor-esencia.webp",
+    description: "Auriculares inalámbricos con estuche negro y tecnología ANC + ENC.",
+    features: [],
   },
   {
     id: 52,
