@@ -3,8 +3,9 @@ import Image from "next/image";
 import { Caveat, Inter } from "next/font/google";
 import { Tablero } from "@/components/eventos/encuesta/tablero";
 import { Canaveral, CasaHistorica, Cerros, Petalos, RamaLapacho } from "@/components/eventos/encuesta/tucuman";
+import { Gracias } from "@/components/eventos/gracias";
 import { Lockup } from "@/components/eventos/ximaro";
-import { ENCUESTA_URL, OPCIONES } from "@/lib/eventos/encuesta";
+import { ENCUESTA_URL, OPCIONES, votacionAbierta } from "@/lib/eventos/encuesta";
 import { resultado, sinVotos } from "@/lib/eventos/encuesta-votos";
 import "../../ximaro/[clave]/ximaro.css";
 import "../encuesta.css";
@@ -15,13 +16,15 @@ const mano = Caveat({ subsets: ["latin"], weight: "700", variable: "--xm-mano" }
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { absolute: "Mixor — Votación en vivo" },
+  title: { absolute: votacionAbierta() ? "Mixor — Votación en vivo" : "Mixor × Ximaro — Gracias por participar" },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   alternates: { canonical: null },
 };
 
 /** Para las pantallas del salón y el stream: 16:9, medidas en función del alto. */
 export default async function Pantalla() {
+  if (!votacionAbierta()) return <Gracias mensaje="La votación del nuevo cable ya cerró. Gracias por ayudarnos a elegir su nombre." />;
+
   return (
     <main
       className={`xm ${sans.variable} ${mano.variable} xm-rojo relative h-screen w-screen overflow-hidden text-white`}

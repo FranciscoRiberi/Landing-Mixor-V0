@@ -15,6 +15,9 @@ export const EVENTO = {
   fecha: "Noviembre 2026",
 };
 
+// Promos cerradas el 25/11/2026: la página muestra la pantalla de gracias. Con true se vuelven a abrir.
+export const PROMOS_ABIERTAS: boolean = false;
+
 // Todo contacto termina en Ximaro: en esta página Mixor no muestra su número.
 export const XIMARO = {
   nombre: "Ximaro",

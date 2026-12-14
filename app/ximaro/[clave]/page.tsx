@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { MessageCircle, QrCode, Ticket } from "lucide-react";
 import { Wordmark } from "@/components/mixor-wordmark";
 import { ContactoLink, InstagramIcon, WhatsAppIcon } from "@/components/eventos/contacto";
+import { Gracias } from "@/components/eventos/gracias";
 import { Lockup, Sello, Vale } from "@/components/eventos/ximaro";
 import { BlurFade } from "@/components/fx/blur-fade";
 import { FlipWords } from "@/components/eventos/ui/flip-words";
@@ -19,6 +20,7 @@ import {
   CLAVE_SHA256,
   EVENTO,
   MENSAJE_BASE,
+  PROMOS_ABIERTAS,
   XIMARO,
   destacados,
   instagramHref,
@@ -39,6 +41,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const privada = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
   // Con la clave mal no se dice nada de la página.
   if (!claveValida(clave, CLAVE_SHA256)) return { robots: privada };
+  if (!PROMOS_ABIERTAS) {
+    return {
+      title: { absolute: "Mixor × Ximaro — Gracias por participar" },
+      description: "Las promos del evento ya cerraron.",
+      robots: privada,
+      alternates: { canonical: null },
+    };
+  }
   return {
     title: { absolute: "Mixor × Ximaro — Promos del evento" },
     description: `Promos exclusivas de Mixor con Ximaro para los que vinieron al evento en ${EVENTO.lugar}.`,
@@ -85,6 +95,7 @@ function Titulo({
 export default async function XimaroEvento({ params }: Props) {
   const { clave } = await params;
   if (!claveValida(clave, CLAVE_SHA256)) notFound();
+  if (!PROMOS_ABIERTAS) return <Gracias mensaje="Las promos del evento ya cerraron. Gracias por acompañarnos en Tucumán." />;
 
   const productos: ProductoCarrusel[] = destacados
     .map(productoEvento)

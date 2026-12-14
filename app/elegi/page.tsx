@@ -3,6 +3,7 @@ import { Caveat, Inter } from "next/font/google";
 import { cookies } from "next/headers";
 import { Canaveral, CasaHistorica, Cerros, Petalos, RamaLapacho } from "@/components/eventos/encuesta/tucuman";
 import { Votacion } from "@/components/eventos/encuesta/votacion";
+import { Gracias } from "@/components/eventos/gracias";
 import { Lockup } from "@/components/eventos/ximaro";
 import { COOKIE_VOTANTE, OPCIONES, votacionAbierta, type Opcion } from "@/lib/eventos/encuesta";
 import { resultado, sinVotos, votoDe } from "@/lib/eventos/encuesta-votos";
@@ -15,9 +16,11 @@ const mano = Caveat({ subsets: ["latin"], weight: "700", variable: "--xm-mano" }
 // Cada visitante ve los nombres en otro orden, para que el primero no gane por estar arriba.
 export const dynamic = "force-dynamic";
 
+const abierta = votacionAbierta();
+
 export const metadata: Metadata = {
-  title: { absolute: "Elegí el nombre del próximo cable Mixor" },
-  description: "El próximo cable Mixor se bautiza en Tucumán. Votá su nombre.",
+  title: { absolute: abierta ? "Elegí el nombre del próximo cable Mixor" : "Mixor × Ximaro — Gracias por participar" },
+  description: abierta ? "El próximo cable Mixor se bautiza en Tucumán. Votá su nombre." : "La votación del nuevo cable ya cerró.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   alternates: { canonical: null },
 };
@@ -40,6 +43,8 @@ function mezclar(lista: Opcion[]) {
 }
 
 export default async function Elegi() {
+  if (!votacionAbierta()) return <Gracias mensaje="La votación del nuevo cable ya cerró. Gracias por ayudarnos a elegir su nombre." />;
+
   const votante = (await cookies()).get(COOKIE_VOTANTE)?.value;
   // Si la base falla un momento, la página igual abre.
   const [voto, inicial] = await Promise.all([
