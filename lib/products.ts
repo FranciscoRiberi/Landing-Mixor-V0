@@ -566,9 +566,17 @@ export const products = [
     name: "Parlante Rebelde",
     category: "parlantes",
     price: "Próximamente",
+    kit: "Kit x 80 unidades",
     image: "/images/parlante-mixor-rebelde.webp",
-    description: "Parlante portátil de 10 W resistente a salpicaduras, con aro de luz multicolor y correa de transporte.",
-    features: [],
+    // Specs del ERP (PAR3A50300XX044, 15/12/2026), salvo la potencia: el ERP dice 8W y la caja 10W; Francisco confirmó 10W.
+    // El código del ERP todavía es MODM-00XX (sin asignar), por eso no se carga.
+    description: "Parlante Bluetooth de 3'' y 10W con batería de 500mAh, hasta 3 horas de música, carga USB-C, TWS, radio FM, USB y tarjeta TF. Aro de luz multicolor y correa de transporte.",
+    features: [
+      { icon: Volume2, title: "Potencia de 10W", description: "Parlante de 3 pulgadas con 10W de sonido en un cuerpo compacto de 9,7 × 9,7 × 11,1 cm, fácil de llevar a cualquier lado." },
+      { icon: Battery, title: "Batería de 500mAh", description: "Hasta 3 horas de reproducción y carga por USB Tipo C. Incluye el cable de carga." },
+      { icon: Wifi, title: "Bluetooth, TWS y Multiformato", description: "Conexión Bluetooth y modo TWS para emparejar dos parlantes. Suma radio FM, entrada USB y lector de tarjeta TF." },
+      { icon: Lightbulb, title: "Aro de Luz Multicolor", description: "Aro de luz multicolor en la parte superior y correa para llevarlo colgado. Resistente a salpicaduras." },
+    ],
   },
   {
     id: 10,
