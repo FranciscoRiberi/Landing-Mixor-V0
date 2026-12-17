@@ -1,6 +1,7 @@
 import { Volume2, Sparkles, Wifi, Battery, Radio, Zap, Usb, Lightbulb, Mic, Settings, Watch, Activity, Heart, Phone, Shield, Car, Gauge, Laptop } from "lucide-react";
 
 export const altMap: Record<string, string> = {
+  "Parlante Épico": "Parlante Mixor Épico negro con asa, detalles rojos y una franja de luz en la base",
   "Parlante Rebelde": "Parlante Mixor Rebelde negro con aro de luz multicolor y correa roja junto a su caja",
   "Parlante Óptimo":   "Parlante Portátil Mixor Óptimo 8'' 10W LED Bluetooth con Micrófono para Karaoke - Mayorista Argentina",
   "Parlante Eco":      "Parlante Inalámbrico Mixor Eco Luces LED Bluetooth Radio FM USB y SD/TF - Mayorista Argentina",
@@ -169,6 +170,7 @@ function isCargadorNotebook(name: string): boolean {
 
 // Helper: Compatibilidades por tipo
 export function getCompatibility(category: string, name: string): string[] {
+  if (name === "Parlante Épico") return ["Bluetooth", "Memoria USB", "Tarjeta TF", "Entrada AUX", "Enlace estéreo TWS"];
   if (name === "Parlante Eco") return ["Bluetooth", "Puerto USB", "Tarjeta SD/TF"];
   if (name === "Parlante Óptimo") return ["Bluetooth", "Radio FM", "USB y tarjeta TF", "Entrada auxiliar (AUX)", "Micrófono"];
   if (category === "cables") {
@@ -220,6 +222,7 @@ export function getCompatibility(category: string, name: string): string[] {
 
 // Helper: Qué incluye (basado en foto/info - SIN INVENTAR)
 export function getIncludes(name: string, category: string): string[] {
+  if (name === "Parlante Épico") return [name];
   // Incluir únicamente los accesorios confirmados para estos modelos.
   if (name === "Parlante Clave" || name === "Parlante Eco") return [name, "Cable de carga"];
   // Segun el sistema la caja no trae cable de carga.
@@ -268,6 +271,27 @@ export const categories = [
 ];
 
 export const products = [
+  {
+    id: 55,
+    name: "Parlante Épico",
+    category: "parlantes",
+    price: "Consultar",
+    isNew: true,
+    arrivedAt: "Recién llegado",
+    code: "MODM-013A",
+    kit: "Kit x 8 unidades",
+    image: "/images/parlante-mixor-epico-120w.webp",
+    description: "Parlante portátil de 120 W con cuatro altavoces, batería recargable de 7000 mAh y luces RGB. Reproduce música por Bluetooth, USB, tarjeta TF o entrada AUX.",
+    features: [
+      { icon: Volume2, title: "120 W de potencia total", description: "Dos woofers de 4 pulgadas y 40 W cada uno reproducen los graves. Dos tweeters de 1,5 pulgadas y 20 W cada uno se encargan de los agudos." },
+      { icon: Battery, title: "Batería de 7000 mAh", description: "La batería recargable permite reproducir música sin estar conectado a la corriente." },
+      { icon: Wifi, title: "Bluetooth y estéreo TWS", description: "Conectá tu dispositivo por Bluetooth o enlazá dos parlantes Épico con TWS para escuchar en estéreo." },
+      { icon: Usb, title: "USB, tarjeta TF y entrada AUX", description: "Reproducí música desde una memoria USB o una tarjeta TF. También podés conectar una fuente de audio por cable a la entrada AUX." },
+      { icon: Lightbulb, title: "Iluminación RGB", description: "La franja de luz de la base muestra efectos dinámicos de color." },
+      { icon: Settings, title: "Dimensiones y transporte", description: "Mide 420 × 180 × 230 mm y tiene un asa integrada para transportarlo." },
+      { icon: Settings, title: "Presentación mayorista", description: "Kit de 8 unidades. Código de artículo PAR6A703013A047." },
+    ],
+  },
   {
     id: 47,
     name: "Parlante Óptimo",
