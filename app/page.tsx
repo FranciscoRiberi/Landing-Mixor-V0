@@ -10,7 +10,12 @@ export const metadata: Metadata = {
     title: "Navidad con Mixor · Tecnología para compartir",
     description: "Descubrí la colección de tecnología mayorista para estas fiestas.",
     url: "https://mixor.com.ar/",
-    images: ["/navidad-2026/mixor-navidad-papa-noel-v1.webp"],
+    images: [{
+      url: "/navidad-2026/mixor-navidad-epico-escritorio-v1.webp",
+      width: 1902,
+      height: 827,
+      alt: "Navidad con Mixor · Parlante Épico",
+    }],
   },
 };
 
