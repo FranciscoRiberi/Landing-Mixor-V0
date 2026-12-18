@@ -909,7 +909,7 @@ export const products = [
     modalImage: "/images/mixor-realidad-packaging-blanco-20261127.webp",
     description: "Cargador 220V de 4.4A con 2 USB y cable incluido, disponible en 3 variantes",
     features: [
-      { icon: Usb, title: "Doble Puerto USB", description: "2 puertos USB de 220V para cargar dos dispositivos simultáneamente." },
+      { icon: Usb, title: "Doble Puerto USB", description: "Cargador de pared de 220 V con 2 puertos USB." },
       { icon: Zap, title: "Carga Rápida 4.4A", description: "Potente salida de 4.4A para carga rápida y eficiente de tus dispositivos." },
       { icon: Shield, title: "Triple Protección", description: "Protección contra sobrecarga, recalentamiento y cortocircuito para máxima seguridad." },
       { icon: Sparkles, title: "3 Variantes de Cable", description: "Disponible con cable Tipo-C, V8 o IP según tus necesidades." },
