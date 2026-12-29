@@ -794,7 +794,7 @@ export const products = [
       { icon: Zap, title: "Carga Ultrarrápida 7.1A", description: "Potente capacidad de 7.1A para carga rápida sin comprometer la seguridad." },
       { icon: Usb, title: "Tipo-C Universal", description: "Disponible en USB a Tipo C, Tipo C a Tipo C y Tipo C a iPhone para máxima compatibilidad con todos tus dispositivos." },
       { icon: Sparkles, title: "Datos + Carga", description: "Transferencia eficiente de datos mientras cargas smartphones, tablets y equipos electrónicos." },
-      { icon: Shield, title: "Diseño Resistente", description: "Cable de 1 metro con diseño elegante negro, resistente al desgaste diario." },
+      { icon: Shield, title: "Diseño Resistente", description: "Cable de 1 metro con diseño elegante, resistente al desgaste diario. Disponible en negro y en blanco." },
       { icon: Settings, title: "Versión USB a Tipo C", description: "Modelo MODM-137, código de artículo KCABM09137. Kit de 200 unidades." },
     ],
   },
