@@ -788,12 +788,14 @@ export const products = [
     kit: "Kit x 200 unidades",
     image: "/images/mixor-vinculo-packaging-blanco-20261127.webp",
     modalImage: "/images/mixor-vinculo-packaging-blanco-20261127.webp",
-    description: "Cable USB 7.1A de 1 metro con carga y datos rápidos, disponible en variantes TC-TC y TC-IP",
+    description: "Cable USB 7.1A de 1 metro con carga y datos rápidos, disponible en USB a Tipo C, Tipo C a Tipo C y Tipo C a iPhone",
+    variants: ["USB a Tipo C", "Tipo C a Tipo C", "Tipo C a iPhone"],
     features: [
       { icon: Zap, title: "Carga Ultrarrápida 7.1A", description: "Potente capacidad de 7.1A para carga rápida sin comprometer la seguridad." },
-      { icon: Usb, title: "Tipo-C Universal", description: "Disponible en variantes TC-TC y TC-IP para máxima compatibilidad con todos tus dispositivos." },
+      { icon: Usb, title: "Tipo-C Universal", description: "Disponible en USB a Tipo C, Tipo C a Tipo C y Tipo C a iPhone para máxima compatibilidad con todos tus dispositivos." },
       { icon: Sparkles, title: "Datos + Carga", description: "Transferencia eficiente de datos mientras cargas smartphones, tablets y equipos electrónicos." },
       { icon: Shield, title: "Diseño Resistente", description: "Cable de 1 metro con diseño elegante negro, resistente al desgaste diario." },
+      { icon: Settings, title: "Versión USB a Tipo C", description: "Modelo MODM-137, código de artículo KCABM09137. Kit de 200 unidades." },
     ],
   },
   {
