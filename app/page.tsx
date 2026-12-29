@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import { HolidayPage } from "@/components/navidad-2026/holiday-page";
-import { holidayHome } from "@/lib/navidad-2026/markup.mjs";
+import { SummerPage } from "@/components/verano-2027/summer-page";
+import { summerHome } from "@/lib/verano-2027/markup.mjs";
 
 export const metadata: Metadata = {
-  title: { absolute: "Navidad con Mixor · Tecnología para compartir" },
-  description: "Esta Navidad, descubrí los parlantes, auriculares y accesorios tecnológicos de Mixor para tu negocio.",
+  title: { absolute: "Verano 2027 con Mixor · Accesorios tecnológicos mayoristas" },
+  description: "Parlantes, auriculares, smartwatches y accesorios tecnológicos al por mayor para preparar tu negocio para el verano 2027.",
   alternates: { canonical: "https://mixor.com.ar/" },
   openGraph: {
-    title: "Navidad con Mixor · Tecnología para compartir",
-    description: "Descubrí la colección de tecnología mayorista para estas fiestas.",
+    title: "Verano 2027 con Mixor · Accesorios tecnológicos mayoristas",
+    description: "Preparate para la temporada con el parlante Épico y todo el catálogo mayorista de Mixor.",
     url: "https://mixor.com.ar/",
     images: [{
-      url: "/navidad-2026/mixor-navidad-epico-escritorio-v1.webp",
+      url: "/verano-2027/mixor-epico-playa-escritorio.webp",
       width: 1902,
       height: 827,
-      alt: "Navidad con Mixor · Parlante Épico",
+      alt: "Parlante Mixor Épico en la playa",
     }],
   },
 };
 
 export default function Home() {
-  return <HolidayPage html={holidayHome()} />;
+  return <SummerPage html={summerHome()} />;
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { HolidayPage } from "@/components/navidad-2026/holiday-page";
-import { holidayCatalog } from "@/lib/navidad-2026/markup.mjs";
+import { SummerPage } from "@/components/verano-2027/summer-page";
+import { summerCatalog } from "@/lib/verano-2027/markup.mjs";
 
 export const metadata: Metadata = {
   title: "Catálogo de Productos Mayoristas",
@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProductosPage() {
-  return <HolidayPage html={holidayCatalog()} />;
+  return <SummerPage html={summerCatalog()} />;
 }
